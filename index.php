@@ -1,8 +1,9 @@
 <?php
+session_start();
 include 'config.php';
+$_SESSION['usuario'] = 'admin'; 
 $result = mysqli_query($conn, "SELECT * FROM usuarios");
 ?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -13,7 +14,9 @@ $result = mysqli_query($conn, "SELECT * FROM usuarios");
 <body class="container mt-4">
 
     <h2>Usuários</h2>
+    <?php if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'admin') { ?>
     <a href="create.php" class="btn btn-primary mb-3">Novo Usuário</a>
+<?php } ?>
 
     <table class="table table-bordered">
         <tr>
